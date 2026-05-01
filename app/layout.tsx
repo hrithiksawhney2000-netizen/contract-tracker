@@ -21,6 +21,13 @@ export const metadata: Metadata = {
     statusBarStyle: "black-translucent",
     title: "Contract",
   },
+  icons: {
+    icon: "/icon.svg",
+    apple: "/icon.svg",
+  },
+  other: {
+    "mobile-web-app-capable": "yes",
+  },
 };
 
 export const viewport: Viewport = {
