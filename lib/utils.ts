@@ -51,3 +51,29 @@ export function getDaysElapsed(): number {
   const end = today > CONTRACT_END ? CONTRACT_END : today
   return Math.floor((end.getTime() - CONTRACT_START.getTime()) / 86400000) + 1
 }
+
+export function getDaysInRange(from: string, to: string): number {
+  const a = new Date(from + 'T12:00:00')
+  const b = new Date(to + 'T12:00:00')
+  return Math.max(0, Math.floor((b.getTime() - a.getTime()) / 86400000) + 1)
+}
+
+export function computeStreak(dates: string[]): { current: number; best: number } {
+  if (dates.length === 0) return { current: 0, best: 0 }
+  const sorted = [...dates].sort()
+  let best = 1
+  let run = 1
+  for (let i = 1; i < sorted.length; i++) {
+    const diff = Math.round(
+      (new Date(sorted[i] + 'T12:00:00').getTime() - new Date(sorted[i - 1] + 'T12:00:00').getTime()) / 86400000
+    )
+    if (diff === 1) { run++; best = Math.max(best, run) }
+    else { run = 1 }
+  }
+  best = Math.max(best, run)
+  const today = getKuwaitDate()
+  const yesterday = new Date(new Date(today + 'T12:00:00').getTime() - 86400000).toISOString().slice(0, 10)
+  const lastDate = sorted[sorted.length - 1]
+  const current = (lastDate === today || lastDate === yesterday) ? run : 0
+  return { current, best }
+}

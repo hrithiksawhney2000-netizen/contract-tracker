@@ -6,6 +6,8 @@ import {
   LineChart, Line, ResponsiveContainer,
 } from 'recharts'
 import { SECTIONS } from '@/lib/constants'
+import { computeStreak } from '@/lib/utils'
+import { Flame } from 'lucide-react'
 
 type Row = {
   user_id: string
@@ -38,6 +40,22 @@ export default function TrackerDashboardClient({ data }: { data: Row[] }) {
     if (selectedUser === 'all') return data
     return data.filter(r => r.user_id === selectedUser)
   }, [data, selectedUser])
+
+  // Reboot streaks per user
+  const rebootStreaks = useMemo(() => {
+    const byUser: Record<string, string[]> = {}
+    data.forEach(r => {
+      if (r.item_key === 'reboot' && r.is_checked) {
+        if (!byUser[r.user_id]) byUser[r.user_id] = []
+        byUser[r.user_id].push(r.entry_date)
+      }
+    })
+    return users.map(u => ({
+      username: u.name,
+      userId: u.id,
+      streak: computeStreak(byUser[u.id] ?? []),
+    })).sort((a, b) => b.streak.current - a.streak.current)
+  }, [data, users])
 
   // Completion rate per item
   const completionRates = useMemo(() => {
@@ -120,6 +138,36 @@ export default function TrackerDashboardClient({ data }: { data: Row[] }) {
           {users.map(u => <option key={u.id} value={u.id}>{u.name}</option>)}
         </select>
       </div>
+
+      {/* Reboot streaks */}
+      {rebootStreaks.length > 0 && (
+        <div className="bg-[#161b22] border border-white/10 rounded-xl p-4">
+          <h2 className="text-sm font-semibold text-orange-400 uppercase tracking-wider mb-4 flex items-center gap-2">
+            <Flame size={14} /> Reboot Streak
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {rebootStreaks.map(({ username, streak }) => (
+              <div key={username} className={`rounded-lg p-3 border flex items-center justify-between ${
+                streak.current > 0 ? 'bg-orange-500/10 border-orange-500/30' : 'bg-white/3 border-white/10'
+              }`}>
+                <div>
+                  <p className="text-sm font-semibold text-white">{username}</p>
+                  <p className="text-xs text-gray-500 mt-0.5">Best: {streak.best} day{streak.best !== 1 ? 's' : ''}</p>
+                </div>
+                <div className="text-right">
+                  <div className={`flex items-center gap-1 text-2xl font-bold ${
+                    streak.current > 0 ? 'text-orange-400' : 'text-gray-600'
+                  }`}>
+                    <Flame size={20} className={streak.current > 0 ? 'text-orange-400' : 'text-gray-600'} />
+                    {streak.current}
+                  </div>
+                  <p className="text-xs text-gray-500">current</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Activity heatmap */}
       <div className="bg-[#161b22] border border-white/10 rounded-xl p-4">

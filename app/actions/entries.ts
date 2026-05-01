@@ -73,6 +73,23 @@ export async function getAllUsersContractData() {
   return data ?? []
 }
 
+export async function getRebootStreak() {
+  const supabase = await createServerSupabaseClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return { current: 0, best: 0 }
+
+  const { data } = await supabase
+    .from('daily_entries')
+    .select('entry_date')
+    .eq('user_id', user.id)
+    .eq('item_key', 'reboot')
+    .eq('is_checked', true)
+    .order('entry_date', { ascending: true })
+
+  const { computeStreak } = await import('@/lib/utils')
+  return computeStreak(data?.map(r => r.entry_date) ?? [])
+}
+
 export async function getAllUsersFullData() {
   const supabase = await createServerSupabaseClient()
 
