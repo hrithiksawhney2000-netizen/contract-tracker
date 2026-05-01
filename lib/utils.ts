@@ -1,6 +1,6 @@
 import { type ClassValue, clsx } from 'clsx'
 import { twMerge } from 'tailwind-merge'
-import { CONTRACT_START, CONTRACT_END, CONTRACT_XP, MAX_CONTRACT_XP, ItemKey } from './constants'
+import { CONTRACT_START, CONTRACT_END, CONTRACT_XP, MAX_CONTRACT_XP, ItemKey, RANKS, XP_PER_LEVEL } from './constants'
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -56,6 +56,14 @@ export function getDaysInRange(from: string, to: string): number {
   const a = new Date(from + 'T12:00:00')
   const b = new Date(to + 'T12:00:00')
   return Math.max(0, Math.floor((b.getTime() - a.getTime()) / 86400000) + 1)
+}
+
+export function getLevel(totalXP: number) {
+  const level = Math.min(Math.floor(totalXP / XP_PER_LEVEL) + 1, RANKS.length)
+  const rank = RANKS[level - 1]
+  const xpInLevel = totalXP % XP_PER_LEVEL
+  const isMaxLevel = level >= RANKS.length
+  return { level, rank, xpInLevel, xpForNextLevel: XP_PER_LEVEL, isMaxLevel }
 }
 
 export function computeStreak(dates: string[]): { current: number; best: number } {

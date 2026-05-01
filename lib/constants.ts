@@ -1,3 +1,28 @@
+export const RANKS = [
+  { level: 1,  name: 'Initiate',      color: 'text-gray-400' },
+  { level: 2,  name: 'Apprentice',    color: 'text-gray-300' },
+  { level: 3,  name: 'Warrior',       color: 'text-green-400' },
+  { level: 4,  name: 'Knight',        color: 'text-green-400' },
+  { level: 5,  name: 'Crusader',      color: 'text-cyan-400' },
+  { level: 6,  name: 'Champion',      color: 'text-cyan-400' },
+  { level: 7,  name: 'Elite',         color: 'text-blue-400' },
+  { level: 8,  name: 'Guardian',      color: 'text-blue-400' },
+  { level: 9,  name: 'Veteran',       color: 'text-violet-400' },
+  { level: 10, name: 'Legend',        color: 'text-violet-400' },
+  { level: 11, name: 'Master',        color: 'text-purple-400' },
+  { level: 12, name: 'Grandmaster',   color: 'text-purple-400' },
+  { level: 13, name: 'Mythic',        color: 'text-pink-400' },
+  { level: 14, name: 'Immortal',      color: 'text-pink-400' },
+  { level: 15, name: 'Ascendant',     color: 'text-rose-400' },
+  { level: 16, name: 'Sovereign',     color: 'text-orange-400' },
+  { level: 17, name: 'Overlord',      color: 'text-orange-400' },
+  { level: 18, name: 'Divine',        color: 'text-amber-400' },
+  { level: 19, name: 'Supreme',       color: 'text-amber-300' },
+  { level: 20, name: 'Contract Master', color: 'text-yellow-300' },
+]
+
+export const XP_PER_LEVEL = 1000
+
 export const CONTRACT_START = new Date('2026-04-27')
 export const CONTRACT_END = new Date('2026-11-06')
 export const CONTRACT_TOTAL_DAYS = 194
